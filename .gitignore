@@ -1,0 +1,11 @@
+node_modules/
+.output/
+.wxt/
+.e2e-profile/
+playwright-report/
+test-results/
+coverage/
+.env
+.env.*
+!.env.example
+obsidian-weread-plugin/
