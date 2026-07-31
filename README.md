@@ -4,7 +4,12 @@
 
 导出当前书籍的个人划线与想法时，请先在同一浏览器 Profile 登录微信读书网页。扩展直接使用网页的正常登录会话，但不会读取、保存或传输 Cookie。适配器与验证边界见 [网页会话说明](./docs/weread-web-session.md)。
 
-详细产品与架构规范见 [README_WeRead_External_AI_Bridge.md](./README_WeRead_External_AI_Bridge.md)。
+详细产品与架构规范见 [README_WeRead_External_AI_Bridge.md](./README_WeRead_External_AI_Bridge.md)。导出 Markdown 功能参考了 [obsidian-weread-plugin](https://github.com/zhaohongxuan/obsidian-weread-plugin)
+
+## TODO
+
+- [ ] 修复 Markdown 导出的问题
+- [ ] 完善 UI
 
 ## 开发
 
