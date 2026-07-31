@@ -19,4 +19,5 @@ export interface ReaderContextWithSelection {
   context: ReaderPageContext;
   selectionText: string;
   capturedAt: string;
+  tabId?: number;
 }

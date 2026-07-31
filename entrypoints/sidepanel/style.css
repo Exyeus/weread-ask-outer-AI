@@ -6,6 +6,9 @@ h2 { font-size: 16px; }
 section { margin: 16px 0; padding: 14px; border: 1px solid #dbe3ef; border-radius: 8px; background: white; }
 label { display: block; margin: 10px 0 6px; font-weight: 600; }
 textarea { box-sizing: border-box; width: 100%; resize: vertical; padding: 8px; font: 13px/1.5 ui-monospace, monospace; }
+select { box-sizing: border-box; width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; background: white; }
 button { border: 0; border-radius: 6px; padding: 10px 14px; background: #2563eb; color: white; font-weight: 600; cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: .55; }
+.secondary { margin-top: 8px; background: #475569; }
+.markdown-file { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; padding: 10px 12px; border: 1px solid #93c5fd; border-radius: 6px; color: #1d4ed8; background: #eff6ff; text-decoration: none; cursor: grab; }
 .success { color: #166534; }.error { color: #b91c1c; }

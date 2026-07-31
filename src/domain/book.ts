@@ -17,4 +17,5 @@ export interface ReadingHighlight {
 
 export interface BookReadingData extends BookSummary {
   highlights: ReadingHighlight[];
+  dataWarnings?: string[];
 }

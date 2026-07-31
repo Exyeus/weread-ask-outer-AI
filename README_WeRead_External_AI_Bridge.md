@@ -821,10 +821,12 @@ WeRead Notes - <bookId>.md
 
 ### 13.1 首选实现
 
-优先使用微信读书明确提供、允许个人使用的官方授权方式。官方页面目前提供面向个人阅读信息的 API Key / Skill 配置入口，但 Agent 必须在实现前确认：
+当前实现优先复用用户已经登录的微信读书网页会话，而不是让插件处理扫码、Cookie 或 API Key。固定请求必须在 `weread.qq.com` 页面主世界中以 `credentials: "same-origin"` 发出；浏览器可正常附带页面会话，但扩展不得读取、复制、保存或传输 Cookie。
+
+实现前仍必须确认：
 
 - 可调用的正式端点；
-- 鉴权 Header；
+- 请求是否只在同源页面上下文运行；
 - 返回 Schema；
 - 频率限制；
 - 浏览器扩展跨域策略；
@@ -836,9 +838,9 @@ WeRead Notes - <bookId>.md
 
 ```text
 ReadingDataProvider
-├─ OfficialWereadProvider
+├─ WereadWebSessionProvider（当前实现）
 ├─ FixtureReadingDataProvider
-└─ LegacySessionProvider（实验性，默认不启用）
+└─ FutureOfficialProvider（待单独审查）
 ```
 
 `FixtureReadingDataProvider` 必须最先实现，以便在没有真实微信读书账号和接口时完成 UI、Markdown 和流程开发。
@@ -855,17 +857,12 @@ ReadingDataProvider
 - 通过 Feature Flag 默认关闭；
 - 不在 CI 访问真实微信读书服务。
 
-### 13.4 授权信息保存
+### 13.4 网页会话边界
 
-若官方 Provider 使用 API Key：
-
-- 优先保存在 `chrome.storage.local`；
-- 设置页明确提示存储位置与用途；
-- 日志中不得输出；
-- 错误信息不得回显完整 Key；
-- 提供“一键删除授权”；
-- 不同步到云端，除非用户明确开启并理解风险；
-- 不发送到本项目控制的任何服务器。
+- 用户自行在微信读书网页登录；插件不提供扫码登录。
+- 主世界脚本只允许固定的个人资料请求，且只向隔离 Content Script 返回经过校验的结果。
+- Background、Storage、日志和消息体中不得出现 Cookie、`Set-Cookie` 或 API Key。
+- 登出、未登录和会话失效都应显示明确失败；不得尝试刷新、重放或持久化会话。
 
 ---
 
@@ -1230,8 +1227,8 @@ it("opens the AI window even when Markdown export fails", async () => {
 - 无授权时操作按钮给出明确引导；
 - 自定义 URL 非 HTTPS 时阻止保存；
 - 导出失败但复制成功时显示部分成功；
-- API Key 输入框默认隐藏；
-- 删除授权后 Storage 被清空；
+- 未登录网页会话时给出明确引导；
+- 设置页不提供 Cookie、扫码或 API Key 输入框；
 - 键盘可访问性；
 - Loading 状态不会重复提交。
 
@@ -1835,14 +1832,14 @@ ChatGPT Profile 登录态保留
 交付：
 
 - Fixture Provider；
-- Official Provider 骨架；
+- Web Session Provider；
 - Markdown Exporter；
 - Download Adapter；
-- 授权 UI；
+- 网页登录状态提示；
 - 当前书导出；
 - Contract 测试。
 
-在正式 Provider 尚未确认时，必须保证 Fixture Provider 能让整个产品流程开发完成，不得用假接口冒充已完成。
+网页会话接口必须隔离、校验并有手工回归；Fixture Provider 仍用于无需真实账号的开发与测试。
 
 ### Milestone 5：多书导出
 

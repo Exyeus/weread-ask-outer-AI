@@ -17,7 +17,7 @@ const input: ReaderContextWithSelection = {
 };
 
 describe("askExternalAi", () => {
-  it("opens the AI window when Markdown export fails", async () => {
+  it("opens the AI window without automatically downloading Markdown", async () => {
     let copied = "";
     const result = await askExternalAi(input, {
       clipboard: { writeText: async (text) => { copied = text; } },
@@ -31,7 +31,8 @@ describe("askExternalAi", () => {
       },
     });
     expect(result.clipboardWritten.ok).toBe(true);
-    expect(result.markdownExported.ok).toBe(false);
+    expect(result.markdownExported.ok).toBe(true);
+    expect(result.markdownExported.message).toContain("侧栏");
     expect(result.externalAiOpened.ok).toBe(true);
     expect(copied).toContain(input.selectionText);
   });

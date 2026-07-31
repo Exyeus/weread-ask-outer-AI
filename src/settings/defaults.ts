@@ -40,7 +40,7 @@ export const DEFAULT_WINDOW_LAYOUT: WindowLayout = {
 };
 
 export const DEFAULT_SETTINGS: Settings = {
-  schemaVersion: 1,
+  schemaVersion: 3,
   defaultAiTargetId: "chatgpt",
   customAiTargets: [],
   defaultTemplateId: DEFAULT_TEMPLATE.id,

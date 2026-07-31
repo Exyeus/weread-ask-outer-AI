@@ -67,6 +67,15 @@ export function exportBookReadingData(data: BookReadingData, exportedAt = new Da
     `- 来源：${data.sourceUrl ?? "微信读书"}`,
   ];
 
+  if (data.dataWarnings?.length) {
+    lines.push(
+      "",
+      "## 数据完整性提示",
+      "",
+      ...data.dataWarnings.map((warning) => `> ${warning}`),
+    );
+  }
+
   let currentChapter: string | null = null;
   for (const highlight of sortHighlights(data.highlights)) {
     const chapter = highlight.chapterTitle ?? "未分类";
